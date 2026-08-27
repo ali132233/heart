@@ -3,29 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>跳动视频</title>
+<title>视频+爱心</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{
   background:#000;
   height:100vh;
   display:flex;
+  flex-direction:column;
   justify-content:center;
   align-items:center;
+  gap:30px;
 }
-/* 跳动动画，和爱心同一个beat效果 */
 .beat-video{
   width:280px;
+}
+/* 爱心跳动 */
+.heart{
+  width:80px;
+  height:80px;
+  background:#ff4466;
+  transform: rotate(-45deg);
   animation:beat 0.8s infinite;
 }
+.heart::before,.heart::after{
+  content:"";
+  width:80px;
+  height:80px;
+  background:#ff4466;
+  border-radius:50%;
+  position:absolute;
+}
+.heart::before{top:-40px;left:0;}
+.heart::after{top:0;right:-40px;}
+
 @keyframes beat{
-  0%,100%{transform: scale(1);}
-  50%{transform: scale(1.12);}
+  0%,100%{transform: rotate(-45deg) scale(1);}
+  50%{transform: rotate(-45deg) scale(1.15);}
 }
 </style>
 </head>
 <body>
-<!-- video标签，loop循环播放，autoplay自动播放，muted静音（微信浏览器强制要求静音才能自动播放） -->
 <video class="beat-video" src="video.mp4" autoplay muted loop playsinline></video>
+<div class="heart"></div>
 </body>
 </html>
