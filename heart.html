@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱心跳动</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#000;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.heart{
+  width:120px;
+  height:120px;
+  background:#ff3355;
+  transform:rotate(-45deg);
+  animation:beat 0.8s infinite;
+}
+.heart::before,.heart::after{
+  content:"";
+  width:120px;
+  height:120px;
+  background:#ff3355;
+  border-radius:50%;
+  position:absolute;
+}
+.heart::before{top:-60px;left:0;}
+.heart::after{top:0;right:-60px;}
+@keyframes beat{
+  0%,100%{transform:rotate(-45deg) scale(1);}
+  50%{transform:rotate(-45deg) scale(1.15);}
+}
+</style>
+</head>
+<body>
+<div class="heart"></div>
+</body>
+</html>
