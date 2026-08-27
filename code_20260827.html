@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跳动视频</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#000;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+/* 跳动动画，和爱心同一个beat效果 */
+.beat-video{
+  width:280px;
+  animation:beat 0.8s infinite;
+}
+@keyframes beat{
+  0%,100%{transform: scale(1);}
+  50%{transform: scale(1.12);}
+}
+</style>
+</head>
+<body>
+<!-- video标签，loop循环播放，autoplay自动播放，muted静音（微信浏览器强制要求静音才能自动播放） -->
+<video class="beat-video" src="video.mp4" autoplay muted loop playsinline></video>
+</body>
+</html>
